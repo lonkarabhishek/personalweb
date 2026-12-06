@@ -89,13 +89,16 @@ const stats = [
   { value: '6+', label: 'Years building' },
 ];
 
-// Google Search Console, web search, 7 days (Oct 19–25, 2026). Daily series are
-// read off the chart; the totals are the report's headline numbers.
+// Google Search Console, web search, last 28 days (Nov 7 – Dec 4, 2026). Daily
+// series are read off the chart and scaled to the report's totals; the totals,
+// CTR and position are the report's headline numbers.
 const SEARCH = {
-  period: 'Oct 19–25, 2026',
-  clicks: { total: '551', daily: [45, 45, 50, 68, 110, 132, 96] },
-  impressions: { total: '111K', daily: [8.5, 8.4, 9.5, 13.5, 21, 30, 17.5] },
-  position: '7.9',
+  period: 'Nov 7 – Dec 4, 2026',
+  window: 'last 28 days',
+  range: 'Nov 7 → Dec 4',
+  clicks: { total: '8.05K', daily: [77, 95, 112, 95, 95, 86, 112, 103, 120, 163, 189, 215, 310, 344, 387, 318, 310, 370, 456, 525, 576, 396, 370, 413, 370, 413, 482, 550] },
+  impressions: { total: '1.25M', daily: [19, 12, 15, 14, 17, 14, 26, 29, 23, 28, 33, 41, 54, 68, 51, 45, 42, 51, 64, 77, 88, 59, 51, 52, 55, 60, 78, 84] },
+  position: '7.4',
 };
 
 const clients = [
@@ -442,7 +445,7 @@ const SearchProof: React.FC<{ on: boolean }> = ({ on }) => {
           Google Search Console <span style={{ color: T.faint }}>·</span> web search <span style={{ color: T.faint }}>·</span> {SEARCH.period}
         </div>
         <p className="mt-2" style={{ fontFamily: F.sans, fontSize: '14px', color: T.muted, lineHeight: 1.55, maxWidth: '44ch' }}>
-          Not a claim. Our own numbers on Google, last seven days.
+          Not a claim. Our own numbers on Google, {SEARCH.window}.
         </p>
         <div className="mt-5 grid grid-cols-3 gap-4">
           {figs.map((f, i) => (
@@ -477,7 +480,7 @@ const SearchProof: React.FC<{ on: boolean }> = ({ on }) => {
             <span className="flex items-center gap-1.5"><span className="inline-block w-3 h-0.5" style={{ background: impColor }} /> Impressions</span>
             <span className="flex items-center gap-1.5"><span className="inline-block w-3 h-0.5" style={{ background: clkColor }} /> Clicks</span>
           </span>
-          <span>Oct 19 → Oct 25</span>
+          <span>{SEARCH.range}</span>
         </div>
       </div>
     </div>
